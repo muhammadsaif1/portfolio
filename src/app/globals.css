@@ -8,7 +8,9 @@ html {
 }
 
 body {
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 /* Every clickable element shows the pointer cursor */
@@ -41,4 +43,21 @@ section[id] {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Footer bubbles: gentle up and down drift */
+@keyframes bubble-bob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(var(--drift, 8px), calc(var(--rise, 36px) * -1), 0)
+      scale(1.08);
+  }
+}
+
+.bubble {
+  animation: bubble-bob var(--dur, 9s) ease-in-out var(--delay, 0s) infinite;
+  will-change: transform;
 }
