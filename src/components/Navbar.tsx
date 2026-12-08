@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
 import ThemeToggle from "./ThemeToggle";
+import Logo from "./Logo";
 
 const links = [
   { label: "Services", href: "#services" },
@@ -22,7 +23,7 @@ export default function Navbar() {
           href="#home"
           className="cursor-pointer text-lg font-bold tracking-tight text-slate-900 transition-transform duration-300 hover:scale-105 dark:text-white"
         >
-          Muhammad Saif<span className="text-indigo-500">.</span>
+          <Logo variant="nav" className="h-10 w-10 drop-shadow-md" />
         </a>
 
         {/* Desktop links */}

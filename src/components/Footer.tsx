@@ -2,6 +2,7 @@ import type { ComponentType, CSSProperties } from "react";
 import { ArrowUp, Briefcase, Mail } from "lucide-react";
 import { GithubIcon, InstagramIcon, LinkedinIcon } from "./icons";
 import CurrentYear from "./CurrentYear";
+import Logo from "./Logo";
 
 const EMAIL = "saif.shabir12@gmail.com";
 
@@ -244,7 +245,7 @@ export default function Footer() {
               href="#home"
               className="inline-block cursor-pointer text-xl font-bold tracking-tight text-slate-900 dark:text-white"
             >
-              Muhammad Saif<span className="text-indigo-500">.</span>
+              <Logo variant="nav" className="h-10 w-10 drop-shadow-md" />
             </a>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
               Full-stack web developer building fast, scalable and beautiful web

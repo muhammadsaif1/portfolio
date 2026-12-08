@@ -235,6 +235,102 @@ html.splash-active body {
   animation: splash-progress 4.2s ease-in-out forwards;
 }
 
+/* ===== Section headings ===== */
+@keyframes heading-hop {
+  0%,
+  18%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  7% {
+    transform: translateY(-0.18em) rotate(-4deg);
+  }
+  12% {
+    transform: translateY(0.03em) rotate(2deg);
+  }
+}
+
+.heading-hop {
+  animation: heading-hop 6s ease-in-out var(--delay, 0s) infinite;
+}
+
+@keyframes heading-hue {
+  from {
+    filter: hue-rotate(-25deg);
+  }
+  to {
+    filter: hue-rotate(40deg);
+  }
+}
+
+.heading-hue {
+  animation: heading-hue 7s ease-in-out infinite alternate;
+}
+
+@keyframes heading-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate3d(var(--dx, 8px), var(--dy, -14px), 0) rotate(25deg)
+      scale(1.15);
+  }
+}
+
+.heading-float {
+  animation: heading-float var(--dur, 6s) ease-in-out var(--delay, 0s) infinite;
+}
+
+@keyframes heading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.heading-spin {
+  animation: heading-spin 6s linear infinite;
+}
+
+@keyframes heading-shine {
+  0% {
+    transform: translateX(-150%) skewX(-20deg);
+  }
+  60%,
+  100% {
+    transform: translateX(350%) skewX(-20deg);
+  }
+}
+
+.heading-shine {
+  animation: heading-shine 3.5s ease-in-out infinite;
+}
+
+@keyframes heading-flow {
+  to {
+    background-position: 200% 0;
+  }
+}
+
+.heading-flow {
+  background-size: 200% 100%;
+  animation: heading-flow 3s linear infinite;
+}
+
+@keyframes heading-bgdrift {
+  0%,
+  100% {
+    transform: translateX(-2%);
+  }
+  50% {
+    transform: translateX(2%);
+  }
+}
+
+.heading-bgword {
+  animation: heading-bgdrift 9s ease-in-out infinite;
+}
+
 /* Respect users who turn animations off */
 @media (prefers-reduced-motion: reduce) {
   *,
