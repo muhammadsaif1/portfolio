@@ -33,6 +33,208 @@ section[id] {
   scroll-margin-top: 4rem;
 }
 
+/* ===== Splash screen ===== */
+.splash-overlay {
+  display: none;
+}
+
+html.splash-active .splash-overlay {
+  display: flex;
+}
+
+html.splash-active body {
+  overflow: hidden;
+}
+
+/* Iris-close exit */
+.splash-root {
+  clip-path: circle(150% at 50% 50%);
+  transition: clip-path 0.7s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.splash-root.splash-exit {
+  clip-path: circle(0% at 50% 50%);
+}
+
+/* Twinkling stars and sparkles in the background */
+@keyframes splash-twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.6);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.4);
+  }
+}
+
+.splash-star {
+  animation: splash-twinkle var(--dur, 2s) ease-in-out var(--delay, 0s) infinite;
+}
+
+/* Big bubbles rising across the screen */
+@keyframes splash-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.6);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(var(--sway, 20px), -115vh, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.splash-bubble {
+  animation: splash-rise var(--dur, 4s) ease-in var(--delay, 0s) infinite;
+}
+
+/* Logo entrance and glow */
+@keyframes splash-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes splash-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 10px rgba(129, 140, 248, 0.45));
+  }
+  50% {
+    filter: drop-shadow(0 0 28px rgba(217, 70, 239, 0.8));
+  }
+}
+
+.splash-logo {
+  animation:
+    splash-pop-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+    splash-glow 1.8s ease-in-out 3s infinite;
+}
+
+/* Letter outline draws itself */
+@keyframes splash-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.splash-outline {
+  stroke-dasharray: 1400;
+  stroke-dashoffset: 1400;
+  animation: splash-draw 1.6s ease-out 0.2s forwards;
+}
+
+/* Liquid fills the letters, with a moving wave on top */
+@keyframes splash-fill {
+  to {
+    transform: translateY(0);
+  }
+}
+
+.splash-liquid {
+  transform: translateY(200px);
+  animation: splash-fill 2.2s cubic-bezier(0.3, 0.7, 0.2, 1) 0.9s forwards;
+}
+
+@keyframes splash-wave {
+  to {
+    transform: translateX(-420px);
+  }
+}
+
+.splash-wave {
+  animation: splash-wave 1.8s linear infinite;
+}
+
+/* Small bubbles rising inside the letters */
+@keyframes splash-bubble-up {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-190px);
+    opacity: 0;
+  }
+}
+
+.splash-inner-bubble {
+  opacity: 0;
+  animation: splash-bubble-up var(--dur, 2s) ease-in var(--delay, 1s) infinite;
+}
+
+/* Sparkles inside the letters */
+@keyframes splash-sparkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.2) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+}
+
+.splash-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: splash-sparkle 1.6s ease-in-out var(--delay, 1.4s) infinite;
+}
+
+/* Orbit ring */
+@keyframes splash-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.splash-orbit {
+  animation: splash-spin 14s linear infinite;
+}
+
+/* Text and progress bar */
+@keyframes splash-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.splash-fade-up {
+  opacity: 0;
+  animation: splash-fade-up 0.8s ease-out var(--delay, 1.2s) forwards;
+}
+
+@keyframes splash-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.splash-progress {
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: splash-progress 4.2s ease-in-out forwards;
+}
+
 /* Respect users who turn animations off */
 @media (prefers-reduced-motion: reduce) {
   *,
