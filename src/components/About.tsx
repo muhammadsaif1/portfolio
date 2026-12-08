@@ -121,7 +121,8 @@ export default function About() {
           </div>
 
           {/* Text */}
-          <div className="lg:col-span-3">
+          {/* Text */}
+          <div className="text-center lg:col-span-3 lg:text-left">
             <h3 className="text-2xl font-bold tracking-tight sm:text-3xl">
               I&apos;m Muhammad Saif, a full-stack web developer with 4+ years
               of experience building things people trust.
@@ -175,7 +176,7 @@ export default function About() {
               ))}
             </dl>
 
-            <ul className="mt-6 flex flex-wrap gap-3">
+            <ul className="mt-6 flex flex-wrap justify-center gap-3 lg:justify-start">
               {highlights.map(({ label, Icon }) => (
                 <li
                   key={label}
